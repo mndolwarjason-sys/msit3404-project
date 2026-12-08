@@ -1,30 +1,54 @@
-Part 1: Flask Backend Application
+MSIT3404 DevOps Project
 
-Objective: Create a Python Flask application that displays a webpage containing a JPG image.
-Developed a Python Flask backend with an HTML template and image directory.
-Configured the application to display a JPG image.
-Installed Flask in a Python virtual environment.
-Ran and verified the application locally at port 5000.
-Verification: A successful test should show the Flask webpage and the JPG image in the browser.
+Student: Jason Mndolwa  
+Course: MSIT3404  
 
+1. Project Overview
 
-Part 2: Docker Containerization
+This project demonstrates how to deploy frontend and backend applications using Kubernetes. It covers deployment creation, replica management, pod labels, Kubernetes Services, endpoint verification, and application connectivity testing.
 
-Created a Dockerfile using Python 3.10 slim to containerize the Flask backend.
-Installed Flask dependencies and copied the application files into the image.
-Built and ran the backend image, exposing Flask on port 5001 of the host.
-Verified that the frontend and backend containers ran at the same time.
-Tagged and pushed the backend image to Docker Hub for deployment.
+2. Methods Used
 
+- Docker and Docker images
+- Kubernetes
+- Docker Desktop Kubernetes
+- `kubectl`
+- NGINX frontend web server
+- Git and GitHub
 
+3. Development Environment
 
-Part 3: Minikube and Kubernetes 
+The project was developed on macOS using Docker Desktop.
 
-The project instructions specified Minikube as the local Kubernetes environment. However, Minikube could not successfully initialize its Kubernetes API server on my environment.
+Minikube was initially attempted but could not successfully initialize its Kubernetes API server. Docker Desktop Kubernetes was therefore used as an alternative local Kubernetes environment.
 
-To complete the project, I used Docker Desktop Kubernetes as an alternative local Kubernetes environment. I verified that the Kubernetes node was ready and deployed the backend with three replicas and the frontend with four replicas.
+4. Application Deployments
 
-This environment change allowed me to complete the Kubernetes deployment and connectivity requirements while still aiming to complete the project's original objectives.
+The backend deployment was configured with three replicas using the msit3404-backend:latest image.
+The frontend deployment was configured with four replicas using the jmndolwa25/msit3404-frontend:latest image.
+Both deployments were verified using kubectl. 
+
+5. Frontend Test
+
+The frontend was also accessed through a browser at:
+
+http://localhost:8080
+
+6. Files in This Repository
+
+The repository should contain the relevant project files, including:
+
+- Application source code
+- Backend and frontend Dockerfiles, if provided
+- `node.yaml`
+- This `README.md`
+- Project report and relevant screenshots also submitted via canvas
+
+7. Conclusion
+
+This project demonstrates Kubernetes deployment management, scaling applications through replicas, applying pod labels, configuring a NodePort Service, inspecting Service endpoints, and testing frontend connectivity.
+
+Docker Desktop Kubernetes provided a working alternative after Minikube failed to initialize its API server. The backend and frontend deployments were verified, and the frontend returned an HTTP 200 response through port forwarding.
 
 
 
